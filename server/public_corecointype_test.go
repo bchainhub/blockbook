@@ -183,9 +183,10 @@ func Test_PublicServer_CoreCoinType(t *testing.T) {
 			want: []string{payoutTransfer, feeTransfer},
 		},
 		{
-			name: "explorerAddress contract",
-			path: "/address/" + contract,
-			want: []string{payoutTransfer, feeTransfer},
+			name:    "explorerAddress contract",
+			path:    "/address/" + contract,
+			want:    []string{payoutTransfer, feeTransfer},
+			notWant: []string{"<td>Internal Transactions</td>"},
 		},
 		{
 			name: "apiTx payout",
