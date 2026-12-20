@@ -74,6 +74,12 @@
                     <td>Value</td>
                     <td>{{amountSpan $tx.ValueOutSat $data "copyable"}}</td>
                 </tr>
+                {{range $tt := $tx.CoreCoinSpecific.InternalTransfers}}
+                <tr>
+                    <td>Sent by the contract</td>
+                    <td>{{amountSpan $tt.Value $data "copyable"}}</td>
+                </tr>
+                {{end}}
                 <tr>
                     <td>Energy Used / Limit</td>
                     <td>{{if $tx.CoreCoinSpecific.EnergyUsed}}{{formatBigInt $tx.CoreCoinSpecific.EnergyUsed}}{{else}}pending{{end}} / {{formatBigInt $tx.CoreCoinSpecific.EnergyLimit}}</td>

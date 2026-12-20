@@ -47,6 +47,32 @@
         <div class="col-md-3 amt-out">{{amountSpan $tx.ValueOutSat $data "tx-out copyable"}}</div>
     </div>
 
+    {{if $tx.CoreCoinSpecific.InternalTransfers}}
+    <div class="row subhead">
+        Internal Transactions
+    </div>
+    {{range $tt := $tx.CoreCoinSpecific.InternalTransfers}}
+    <div class="row body">
+        <div class="col-md-4">
+            <div class="row tx-addr">
+                <div class="col-12 ellipsis{{if isOwnAddress $data $tt.From}} tx-own{{end}}">
+                    {{if ne $tt.From $addr}}<a href="/address/{{$tt.From}}">{{addressAliasSpan $tt.From $data}}</a>{{else}}{{addressAliasSpan $tt.From $data}}{{end}}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-1 col-xs-12 text-center">&nbsp;<span class="octicon"></span></div>
+        <div class="col-md-4">
+            <div class="row tx-addr">
+                <div class="col-12 ellipsis{{if isOwnAddress $data $tt.To}} tx-own{{end}}">
+                    {{if ne $tt.To $addr}}<a href="/address/{{$tt.To}}">{{addressAliasSpan $tt.To $data}}</a>{{else}}{{addressAliasSpan $tt.To $data}}{{end}}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 amt-out">{{amountSpan $tt.Value $data "tx-out copyable"}}</div>
+    </div>
+    {{end}}
+    {{end}}
+
     {{if tokenTransfersCount $tx .FungibleTokenName}}
     <div class="row subhead">
         {{.FungibleTokenName}} Token Transfers
