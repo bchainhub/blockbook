@@ -57,7 +57,10 @@
             "block_addresses_to_keep": 300,
             "additional_params": {
                 "mempoolTxTimeoutHours": 48,
-                "queryBackendOnMempoolResync": false
+                "queryBackendOnMempoolResync": false,
+                "payToContracts": {
+                    "cb52e9eb6abda6829899e7c9461ab751f7d5cc477ac0": "0x7c41e2e454b3a9b2e42a2a282075cf3f0ccc3881efda9a73d34ccf18753b1c4d"
+                }
             }
         }
     },

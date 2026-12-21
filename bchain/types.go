@@ -388,6 +388,7 @@ type BlockChainParser interface {
 	EthereumTypeGetTokenTransfersFromTx(tx *Tx) (TokenTransfers, error)
 	// CoreCoinType specific
 	CoreCoinTypeGetTokenTransfersFromTx(tx *Tx) (TokenTransfers, error)
+	CoreCoinTypeGetInternalTransfersFromTx(tx *Tx) []EthereumInternalTransfer
 	// AddressAlias
 	FormatAddressAlias(address string, name string) string
 }

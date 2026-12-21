@@ -327,3 +327,8 @@ func (p *BaseParser) FormatAddressAlias(address string, name string) string {
 func (p *BaseParser) CoreCoinTypeGetTokenTransfersFromTx(tx *Tx) (TokenTransfers, error) {
 	return nil, errors.New("Not supported")
 }
+
+// CoreCoinTypeGetInternalTransfersFromTx is unsupported
+func (p *BaseParser) CoreCoinTypeGetInternalTransfersFromTx(tx *Tx) []EthereumInternalTransfer {
+	return nil
+}

@@ -50,10 +50,12 @@
                 <td>Non-contract Transactions</td>
                 <td>{{formatInt $addr.NonTokenTxs}}</td>
             </tr>
+            {{if eq .ChainType 1}}
             <tr>
                 <td>Internal Transactions</td>
                 <td>{{formatInt $addr.InternalTxs}}</td>
             </tr>
+            {{end}}
             <tr>
                 <td>Nonce</td>
                 <td>{{$addr.Nonce}}</td>

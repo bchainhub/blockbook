@@ -24,11 +24,13 @@ const CoreAmountDecimalPoint = 18
 // CoreCoinParser handle
 type CoreCoinParser struct {
 	*bchain.BaseParser
+	// code hash of the deposit wallets by the address of the PayTo contract
+	payToContracts map[xcbcommon.Address][]byte
 }
 
 // NewCoreCoinParser returns new CoreCoinParser instance
 func NewCoreCoinParser(b int) *CoreCoinParser {
-	return &CoreCoinParser{&bchain.BaseParser{
+	return &CoreCoinParser{BaseParser: &bchain.BaseParser{
 		BlockAddressesToKeep: b,
 		AmountDecimalPoint:   CoreAmountDecimalPoint,
 	}}

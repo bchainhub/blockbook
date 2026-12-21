@@ -46,6 +46,10 @@ type Configuration struct {
 	ConsensusNodeVersionURL         string `json:"consensusNodeVersion"`
 
 	TokensRegistryURL string `json:"tokens_registry_url"`
+
+	// PayToContracts are the PayTo contracts whose XCB payouts are shown as internal transfers,
+	// each with the code hash of its deposit wallets (walletBytecodeHash() of the contract)
+	PayToContracts map[string]string `json:"payToContracts"`
 }
 
 // CoreblockchainRPC is an interface to JSON-RPC xcb service.
@@ -165,6 +169,8 @@ func (b *CoreblockchainRPC) Initialize() error {
 		return errors.Errorf("Unknown network id %v", id)
 	}
 	glog.Info("rpc: block chain ", b.Network)
+
+	b.Parser.payToContracts = parsePayToContracts(b.ChainConfig.PayToContracts)
 
 	return nil
 }

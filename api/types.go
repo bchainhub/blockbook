@@ -247,6 +247,8 @@ type CoreCoinSpecific struct {
 	EnergyPrice *Amount      `json:"energyPrice"`
 	Data        string       `json:"data,omitempty"`
 	Error       string       `json:error,omitempty`
+	// XCB sent by a contract, known only for payouts of the configured PayTo contracts
+	InternalTransfers []EthereumInternalTransfer `json:"internalTransfers,omitempty"`
 }
 
 type AddressAlias struct {

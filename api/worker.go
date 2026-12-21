@@ -489,6 +489,18 @@ func (w *Worker) getTransactionFromBchainTx(bchainTx *bchain.Tx, height int, spe
 			Status:      xcbTxData.Status,
 			Data:        xcbTxData.Data,
 		}
+		internalTransfers := w.chainParser.CoreCoinTypeGetInternalTransfersFromTx(bchainTx)
+		for i := range internalTransfers {
+			f := &internalTransfers[i]
+			aggregateAddress(addresses, f.From)
+			aggregateAddress(addresses, f.To)
+			xcbSpecific.InternalTransfers = append(xcbSpecific.InternalTransfers, EthereumInternalTransfer{
+				Type:  f.Type,
+				From:  f.From,
+				To:    f.To,
+				Value: (*Amount)(&f.Value),
+			})
+		}
 
 	}
 	var sj json.RawMessage
